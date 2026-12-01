@@ -46,7 +46,7 @@ The methods come from nonperturbative quantum field theory, where I started.</p>
 <h2>Gauge and homological structures in quantum error correction</h2>
 <p>Since Eastin and Knill (2009) it has been known that no quantum error-correcting code admits a universal transversal gate set.
 The converse question, which gates a given code does admit, had been answered code by code, by finding a construction or failing to find one.
-My recent single-author papers turn this into a classification.</p>
+My recent papers turn this into a classification.</p>
 <p>In <a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a> I introduced operator-valued cochains, an electric and a magnetic gauge field living on the chain complex of a CSS code, and constructed logical gates at every level of the Clifford hierarchy in closed form for an arbitrary CSS code.
 The logical action of these operators depends only on their cohomology class.
 This extends the known correspondence between quantum error correction and lattice gauge theory from logical Pauli operators to general logical gates.</p>
@@ -55,12 +55,21 @@ Logical Pauli operators are described with <i>Z</i><sub>2</sub> coefficients, an
 Implementing the &pi;/2<sup><i>m</i>&minus;1</sup> rotation transversally is the same problem as lifting a cohomology class up the coefficient tower, and the obstruction to passing from one level to the next is a Bockstein homomorphism.
 The non-existence of a transversal gate can then be certified by computing the obstruction for the code at hand.
 A small reference implementation is <a href="https://github.com/junichiharuna/bockstein-gate-check">available on GitHub</a>.</p>
+<p>With K. Ehara (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>) we gave a complete classification of the logical diagonal gates in the Clifford hierarchy for general qubit CSS codes.
+At each level, the group of these gates is isomorphic to the group of phase functions on the first homology group of the code.
+We also determined a complete set of generators of the logical identity operators, which gives every diagonal circuit without ancillas for each logical gate.
+As an application, we determined the minimum depth of the intra-block logical controlled-<i>Z</i> gate on the toric code.</p>
 
-<h2>Resource costs of fault tolerance and code design</h2>
+<h2>Resource costs of fault tolerance, code design and simulation</h2>
 <p>On the practical side, with K. Sakamoto, H. Morisaki, E. Itou, K. Fujii and K. Mitarai (<a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a>) we quantified the number of <i>T</i> gates required to simulate the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, and showed that at practical scales error correction is the dominant cost.
 Since the <i>T</i> gate is not transversal on the surface code, this estimate connects directly to the classification above: the set of transversally implementable gates decides which operations dominate the cost of a computation.</p>
 <p>On the construction side, with K. Fujii (<a href="https://doi.org/10.1093/ptep/ptaf130">PTEP <b>2025</b>, 103A03</a>) I introduced a hierarchical scheme that combines a rotated surface code with a hypergraph product code, a class of quantum LDPC codes, and improves qubit efficiency over existing methods.
 The data and code are <a href="https://doi.org/10.5281/zenodo.15660987">on Zenodo</a>.</p>
+<p>On the numerical side, with K. Murakami (<a href="https://arxiv.org/abs/2610.35498">arXiv:2610.35498</a>) I worked on estimating logical error rates deep in the rare-event regime, where direct Monte Carlo sampling is prohibitively expensive.
+The splitting method handles this regime with a Markov chain Monte Carlo sampler of faulty configurations, but the usual one-bit-flip proposals are trapped on some codes, which biases the estimate.
+We proposed a kernel that combines locally balanced one-bit-flip proposals with a cluster-exchange move.
+On twelve codes under code-capacity bit-flip noise it agrees with an independent reference on every code, and at the lowest error rate it is faster than direct Monte Carlo on every code, by more than four orders of magnitude on some.
+The code and data are <a href="https://github.com/junichiharuna/rare-event-mcmc-qec">on GitHub</a>, and a general-purpose library, <a href="https://github.com/junichiharuna/mcmc4qec">mcmc4qec</a>, is also available.</p>
 
 <h2>Nonperturbative quantum field theory</h2>
 <p>My earlier work is in strongly coupled quantum field theory, where progress depends on structures that make sense beyond perturbation theory.
