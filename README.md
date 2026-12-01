@@ -28,10 +28,13 @@
 ## 更新の原則
 
 - 論文と講演のマスターはJHLaboの`Applications/CV/publication_list.tex`。先にマスターを直し、このサイトはそこから写す。
-- 論文を足したら、`publications.html`に加えて`index.html`のWhat's newにも1行足す（日付は`DD/M/YYYY`）。
+- 論文を足したら、`publications.html`に加えて`index.html`のWhat's newにも1行足す（日付は`DD/M/YYYY`で、arXivに掲載された日）。`research.html`の該当する節にも1段落足し、`cv_en.tex`のPublicationsと件数の文（「Twelve refereed papers and two preprints」）も直す。
 - 論文にはDOIとarXivの両方をリンクする。
 - `talks.html`のUpcomingには開催前の講演だけを置く。終わったら該当の節（English talks、Japanese talks、Seminar）へ移し、スライドがあれば`slides/`にPDFを置いて`[slides]`のリンクを足す。
-- `cv.pdf`は事実が変わったらJHLabo側の`cv_en.tex`を直してビルドし直し、PDFを差し替える（「Last updated」の月も更新）。
+- `cv.pdf`は事実が変わったらJHLabo側の`cv_en.tex`を直してビルドし直し、PDFを差し替える（「Last updated」の月も更新）。2ページに収める。あふれたら余白（`vmargin=1.4cm`）を詰める前に項目を短くする。Softwareの節はソフトだけを1項目1行で書き、データは`publications.html`のSoftware and dataにだけ載せる。
+- `index.html`のKeywordsと`cv_en.tex`のInterestsは同じ語に揃える。
+- `cv.html`のAcademic serviceは、英語の研究会は英語で、日本語の催しは日本語で書く。
+- 英文の本文（`research.html`など）ではコロンとセミコロンを使わない。文を割るか「and」でつなぐ。前置詞句のあとには必ずカンマを入れる（「In PTEP 2026, 073B12, I introduced」「With K. Ehara (arXiv), we gave」）。`arXiv:番号`、What's newの日付のあとのコロン、CVの項目を区切るセミコロンと「(GitHub):」のコロンはそのまま。
 - What's newには論文、講義ノート、サイトの大きな変更だけを書く（「Interest updated」のような更新記録は書かない）。
 
 ## 手元での確認
