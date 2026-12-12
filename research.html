@@ -47,42 +47,37 @@ The methods come from nonperturbative quantum field theory, where I started.</p>
 <p>Since Eastin and Knill (2009), it has been known that no quantum error-correcting code admits a universal transversal gate set.
 The converse question, which gates a given code does admit, had been answered code by code, by finding a construction or failing to find one.
 I aim to answer it by a classification.</p>
-<p>My approach is to treat a code as a lattice gauge theory.
-A CSS code is a chain complex, and its logical gates are built from an electric and a magnetic gauge field living on that complex.
-The logical action of such a gate depends only on its cohomology class.
-Which gates a code admits then becomes a question about the topology of its chain complex.</p>
-<p>This picture now answers the question for the diagonal gates of CSS codes.
-The logical diagonal gates in the Clifford hierarchy are classified completely by the first homology group of the code, with an explicit construction at every level.
-Whether such a gate can be implemented transversally is decided by a cohomological obstruction that can be computed for the code at hand, so non-existence can be certified as well as existence.
-For codes beyond CSS, there is now a criterion for when the transversal gates act as a finite group, which strengthens the theorem of Eastin and Knill.</p>
-<p>Papers: <a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a>, <a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>, <a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a> and <a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a> (the last two with K. Ehara).
-Code for the obstruction is <a href="https://github.com/junichiharuna/bockstein-gate-check">on GitHub</a>.</p>
+<p>My starting point is to treat a code as a lattice gauge theory.
+A CSS code is a chain complex, and I place an electric and a magnetic gauge field on that complex.
+Logical gates are built from these fields, which gives an explicit construction at every level of the Clifford hierarchy for an arbitrary CSS code (<a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a>).</p>
+<p>The logical action of such a gate depends only on its cohomology class, so which gates a code admits becomes a question about the homology of its chain complex.
+The logical diagonal gates in the Clifford hierarchy are classified completely by the first homology group of the code (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>, with K. Ehara).
+Whether such a gate can be implemented transversally is decided by a cohomological obstruction that can be computed for the code at hand, so non-existence can be certified as well as existence (<a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>, with <a href="https://github.com/junichiharuna/bockstein-gate-check">code on GitHub</a>).
+For codes beyond CSS, there is now a criterion for when the transversal gates act as a finite group, which strengthens the theorem of Eastin and Knill (<a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a>, with K. Ehara).</p>
 
 <h2>Resource costs of fault tolerance, code design and simulation</h2>
 <p>A fault-tolerant quantum computation spends most of its resources on error correction.
 I work on three sides of this cost, which are estimating it for a concrete computation, reducing it by code design, and measuring the logical error rate that it buys.</p>
-<p>For the simulation of the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, the number of <i>T</i> gates shows that error correction is the dominant cost at practical scales.
+<p>For the simulation of the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, the number of <i>T</i> gates shows that error correction is the dominant cost at practical scales (<a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a>, with K. Sakamoto, H. Morisaki, E. Itou, K. Fujii and K. Mitarai).
 Since the <i>T</i> gate is not transversal on the surface code, this estimate connects directly to the classification above.
 The set of transversally implementable gates decides which operations dominate the cost of a computation.
-On the design side, a hierarchical scheme that combines a rotated surface code with a hypergraph product code, a class of quantum LDPC codes, improves qubit efficiency over existing methods.</p>
+On the design side, a hierarchical scheme that combines a rotated surface code with a hypergraph product code, a class of quantum LDPC codes, improves qubit efficiency over existing methods (<a href="https://doi.org/10.1093/ptep/ptaf130">PTEP <b>2025</b>, 103A03</a>, with K. Fujii, data and code <a href="https://doi.org/10.5281/zenodo.15660987">on Zenodo</a>).</p>
 <p>Logical error rates deep in the rare-event regime are out of reach of direct Monte Carlo sampling.
 The splitting method handles this regime with a Markov chain Monte Carlo sampler of faulty configurations, but the usual one-bit-flip proposals are trapped on some codes, which biases the estimate.
-A kernel that combines locally balanced one-bit-flip proposals with a cluster-exchange move avoids this.
-On twelve codes under code-capacity bit-flip noise, it agrees with an independent reference on every code, and at the lowest error rate, it is faster than direct Monte Carlo on every code, by more than four orders of magnitude on some.</p>
-<p>Papers: <a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a> (with K. Sakamoto, H. Morisaki, E. Itou, K. Fujii and K. Mitarai), <a href="https://doi.org/10.1093/ptep/ptaf130">PTEP <b>2025</b>, 103A03</a> (with K. Fujii) and <a href="https://arxiv.org/abs/2610.35498">arXiv:2610.35498</a> (with K. Murakami).
-Data and code are on <a href="https://doi.org/10.5281/zenodo.15660987">Zenodo</a> and <a href="https://github.com/junichiharuna/rare-event-mcmc-qec">GitHub</a>, and a general-purpose library, <a href="https://github.com/junichiharuna/mcmc4qec">mcmc4qec</a>, is also available.</p>
+A kernel that combines locally balanced one-bit-flip proposals with a cluster-exchange move avoids this (<a href="https://arxiv.org/abs/2610.35498">arXiv:2610.35498</a>, with K. Murakami).
+On twelve codes under code-capacity bit-flip noise, it agrees with an independent reference on every code, and at the lowest error rate, it is faster than direct Monte Carlo on every code, by more than four orders of magnitude on some.
+The code and data are <a href="https://github.com/junichiharuna/rare-event-mcmc-qec">on GitHub</a>, and a general-purpose library, <a href="https://github.com/junichiharuna/mcmc4qec">mcmc4qec</a>, is also available.</p>
 
 <h2>Nonperturbative quantum field theory</h2>
 <p>My earlier work is in strongly coupled quantum field theory, where progress depends on structures that make sense beyond perturbation theory.
 My main tool there was the renormalization group in its exact, functional form.</p>
-<p>In my doctoral thesis, I developed the gradient flow exact renormalization group for scalar field theories and extended it to scalar quantum electrodynamics.
-With the functional renormalization group, I studied the O(3) nonlinear sigma model and its non-Abelian bosonization duality, and the T<span class="ovl">T</span>-deformed scalar theory.
-I also worked on the large <i>N</i> limit of the T<span class="ovl">T</span> deformation and on mass scale generation in a classically conformal two-scalar system.
-The same methods carried outside physics as well, to a path-integral formulation of reservoir computing.
+<p>In my doctoral thesis, I developed the gradient flow exact renormalization group for scalar field theories (<a href="https://doi.org/10.1093/ptep/ptac021">PTEP <b>2022</b>, 033B03</a>) and extended it to scalar quantum electrodynamics (<a href="https://doi.org/10.1007/JHEP05(2024)291">JHEP <b>05</b>, 291</a>).
+With the functional renormalization group, I studied the O(3) nonlinear sigma model and its non-Abelian bosonization duality (<a href="https://doi.org/10.1103/PhysRevD.111.045012">Phys. Rev. D <b>111</b>, 045012</a>), and the T<span class="ovl">T</span>-deformed scalar theory (<a href="https://doi.org/10.1103/PhysRevD.109.065016">Phys. Rev. D <b>109</b>, 065016</a>).
+I also worked on the large <i>N</i> limit of the T<span class="ovl">T</span> deformation (<a href="https://doi.org/10.1007/JHEP04(2020)127">JHEP <b>04</b>, 127</a> and <a href="https://doi.org/10.1016/j.nuclphysb.2021.115499">Nucl. Phys. B <b>971</b>, 115499</a>) and on mass scale generation in a classically conformal two-scalar system (<a href="https://doi.org/10.1093/ptep/ptz165">PTEP <b>2020</b>, 033B01</a>).
+The same methods carried outside physics as well, to a path-integral formulation of reservoir computing (<a href="https://doi.org/10.1103/PhysRevE.107.034306">Phys. Rev. E <b>107</b>, 034306</a>).
 This body of work was recognized by the 18th Particle Physics Medal, Encouragement Prize (FY2023).</p>
 <p>This background bears directly on the quantum error correction results.
 The operator-valued gauge fields on the chain complex apply lattice gauge theory to a code.</p>
-<p>Papers: <a href="https://doi.org/10.1093/ptep/ptac021">PTEP <b>2022</b>, 033B03</a>, <a href="https://doi.org/10.1007/JHEP05(2024)291">JHEP <b>05</b>, 291</a>, <a href="https://doi.org/10.1103/PhysRevD.111.045012">Phys. Rev. D <b>111</b>, 045012</a>, <a href="https://doi.org/10.1103/PhysRevD.109.065016">Phys. Rev. D <b>109</b>, 065016</a>, <a href="https://doi.org/10.1007/JHEP04(2020)127">JHEP <b>04</b>, 127</a>, <a href="https://doi.org/10.1016/j.nuclphysb.2021.115499">Nucl. Phys. B <b>971</b>, 115499</a>, <a href="https://doi.org/10.1093/ptep/ptz165">PTEP <b>2020</b>, 033B01</a> and <a href="https://doi.org/10.1103/PhysRevE.107.034306">Phys. Rev. E <b>107</b>, 034306</a>.</p>
 
 <h2>Short bio</h2>
 <p class="note">For seminar and workshop hosts. Feel free to copy.</p>
