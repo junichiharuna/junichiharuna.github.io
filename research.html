@@ -47,22 +47,16 @@ The methods come from nonperturbative quantum field theory, where I started.</p>
 <p>Since Eastin and Knill (2009), it has been known that no quantum error-correcting code admits a universal transversal gate set.
 The converse question, which gates a given code does admit, had been answered code by code, by finding a construction or failing to find one.
 My recent papers turn this into a classification.</p>
-<p>In <a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a>, I introduced operator-valued cochains, an electric and a magnetic gauge field living on the chain complex of a CSS code, and constructed logical gates at every level of the Clifford hierarchy in closed form for an arbitrary CSS code.
-The logical action of these operators depends only on their cohomology class.
-This extends the known correspondence between quantum error correction and lattice gauge theory from logical Pauli operators to general logical gates.</p>
-<p>In <a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>, I proved that the transversal implementability of logical phase gates in a CSS code is exactly a lifting problem in obstruction theory.
-Logical Pauli operators are described with <i>Z</i><sub>2</sub> coefficients, and level <i>m</i> of the Clifford hierarchy needs <i>Z</i><sub>2<sup><i>m</i></sup></sub>.
-Implementing the &pi;/2<sup><i>m</i>&minus;1</sup> rotation transversally is the same problem as lifting a cohomology class up the coefficient tower, and the obstruction to passing from one level to the next is a Bockstein homomorphism.
-The non-existence of a transversal gate can then be certified by computing the obstruction for the code at hand.
+<p>In two papers (<a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a> and <a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>), I described the logical gates of a CSS code by gauge fields on its chain complex.
+Operator-valued cochains give logical gates at every level of the Clifford hierarchy in closed form, and their logical action depends only on the cohomology class.
+The transversal implementability of logical phase gates is then exactly a lifting problem in obstruction theory, where the obstruction to passing from one level to the next is a Bockstein homomorphism.
+The non-existence of a transversal gate can be certified by computing this obstruction for the code at hand.
 A small reference implementation is <a href="https://github.com/junichiharuna/bockstein-gate-check">available on GitHub</a>.</p>
-<p>With K. Ehara (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>), we gave a complete classification of the logical diagonal gates in the Clifford hierarchy for general qubit CSS codes.
-At each level, the group of these gates is isomorphic to the group of phase functions on the first homology group of the code.
-We also determined a complete set of generators of the logical identity operators, which gives every diagonal circuit without ancillas for each logical gate.
-As an application, we determined the minimum depth of the intra-block logical controlled-<i>Z</i> gate on the toric code.</p>
-<p>In a second paper with K. Ehara (<a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a>), we went beyond CSS codes and studied the transversal gates of an arbitrary quantum code on a finite-dimensional Hilbert space.
-The group of logical actions of the transversal diagonal gates is the Pontryagin dual of a quotient of two integer lattices determined by the code projector.
-The logical actions of all transversal gates form a finite group exactly when every sum of single-qudit Hermitian operators preserving the code is detectable, which strengthens the theorem of Eastin and Knill.
-We also derived a tight lower bound on the total rotation angle of a transversal diagonal gate in terms of its logical phase difference and the diagonal distance.</p>
+<p>With K. Ehara, I wrote two further papers.
+For general qubit CSS codes (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>), we classified the logical diagonal gates in the Clifford hierarchy completely.
+At each level, their group is isomorphic to the group of phase functions on the first homology group of the code.
+For an arbitrary quantum code (<a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a>), we showed that the logical actions of the transversal gates form a finite group exactly when every sum of single-qudit Hermitian operators preserving the code is detectable, which strengthens the theorem of Eastin and Knill.
+We also derived a tight lower bound on the total rotation angle of a transversal diagonal gate.</p>
 
 <h2>Resource costs of fault tolerance, code design and simulation</h2>
 <p>On the practical side, with K. Sakamoto, H. Morisaki, E. Itou, K. Fujii and K. Mitarai (<a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a>), we quantified the number of <i>T</i> gates required to simulate the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, and showed that at practical scales, error correction is the dominant cost.
