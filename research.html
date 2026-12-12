@@ -51,20 +51,20 @@ I aim to answer it by a classification.</p>
 A CSS code is a chain complex, and I place an electric and a magnetic gauge field on that complex.
 Logical gates are built from these fields, which gives an explicit construction at every level of the Clifford hierarchy for an arbitrary CSS code (<a href="https://doi.org/10.1093/ptep/ptag105">PTEP <b>2026</b>, 073B12</a>).</p>
 <p>The logical action of such a gate depends only on its cohomology class, so which gates a code admits becomes a question about the homology of its chain complex.
-The logical diagonal gates in the Clifford hierarchy are classified completely by the first homology group of the code (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>, with K. Ehara).
-Whether such a gate can be implemented transversally is decided by a cohomological obstruction that can be computed for the code at hand, so non-existence can be certified as well as existence (<a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>, with <a href="https://github.com/junichiharuna/bockstein-gate-check">code on GitHub</a>).
-For codes beyond CSS, there is now a criterion for when the transversal gates act as a finite group, which strengthens the theorem of Eastin and Knill (<a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a>, with K. Ehara).</p>
+I classified the logical diagonal gates in the Clifford hierarchy completely by the first homology group of the code (<a href="https://arxiv.org/abs/2611.39364">arXiv:2611.39364</a>).
+I showed that whether such a gate can be implemented transversally is decided by a cohomological obstruction that can be computed for the code at hand, so non-existence can be certified as well as existence (<a href="https://doi.org/10.1093/ptep/ptag133">PTEP <b>2026</b>, 083A03</a>, with <a href="https://github.com/junichiharuna/bockstein-gate-check">code on GitHub</a>).
+For codes beyond CSS, I gave a criterion for when the transversal gates act as a finite group, which strengthens the theorem of Eastin and Knill (<a href="https://arxiv.org/abs/2612.16341">arXiv:2612.16341</a>).</p>
 
 <h2>Resource costs of fault tolerance, code design and simulation</h2>
 <p>A fault-tolerant quantum computation spends most of its resources on error correction.
 I work on three sides of this cost, which are estimating it for a concrete computation, reducing it by code design, and measuring the logical error rate that it buys.</p>
-<p>For the simulation of the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, the number of <i>T</i> gates shows that error correction is the dominant cost at practical scales (<a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a>, with K. Sakamoto, H. Morisaki, E. Itou, K. Fujii and K. Mitarai).
+<p>I quantified the number of <i>T</i> gates required to simulate the Schwinger model, a 1+1 dimensional U(1) lattice gauge theory, and showed that error correction is the dominant cost at practical scales (<a href="https://doi.org/10.22331/q-2024-09-17-1474">Quantum <b>8</b>, 1474</a>).
 Since the <i>T</i> gate is not transversal on the surface code, this estimate connects directly to the classification above.
 The set of transversally implementable gates decides which operations dominate the cost of a computation.
-On the design side, a hierarchical scheme that combines a rotated surface code with a hypergraph product code, a class of quantum LDPC codes, improves qubit efficiency over existing methods (<a href="https://doi.org/10.1093/ptep/ptaf130">PTEP <b>2025</b>, 103A03</a>, with K. Fujii, data and code <a href="https://doi.org/10.5281/zenodo.15660987">on Zenodo</a>).</p>
+On the design side, I introduced a hierarchical scheme that combines a rotated surface code with a hypergraph product code, a class of quantum LDPC codes, and improves qubit efficiency over existing methods (<a href="https://doi.org/10.1093/ptep/ptaf130">PTEP <b>2025</b>, 103A03</a>, with data and code <a href="https://doi.org/10.5281/zenodo.15660987">on Zenodo</a>).</p>
 <p>Logical error rates deep in the rare-event regime are out of reach of direct Monte Carlo sampling.
 The splitting method handles this regime with a Markov chain Monte Carlo sampler of faulty configurations, but the usual one-bit-flip proposals are trapped on some codes, which biases the estimate.
-A kernel that combines locally balanced one-bit-flip proposals with a cluster-exchange move avoids this (<a href="https://arxiv.org/abs/2610.35498">arXiv:2610.35498</a>, with K. Murakami).
+I proposed a kernel that combines locally balanced one-bit-flip proposals with a cluster-exchange move and avoids this (<a href="https://arxiv.org/abs/2610.35498">arXiv:2610.35498</a>).
 On twelve codes under code-capacity bit-flip noise, it agrees with an independent reference on every code, and at the lowest error rate, it is faster than direct Monte Carlo on every code, by more than four orders of magnitude on some.
 The code and data are <a href="https://github.com/junichiharuna/rare-event-mcmc-qec">on GitHub</a>, and a general-purpose library, <a href="https://github.com/junichiharuna/mcmc4qec">mcmc4qec</a>, is also available.</p>
 
