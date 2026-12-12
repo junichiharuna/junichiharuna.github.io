@@ -28,7 +28,7 @@
 ## 更新の原則
 
 - 論文と講演のマスターはJHLaboの`Applications/CV/publication_list.tex`。先にマスターを直し、このサイトはそこから写す。
-- 論文を足したら、`publications.html`に加えて`index.html`のWhat's newにも1行足す（日付は`DD/M/YYYY`で、arXivに掲載された日）。`research.html`の該当する節にも1段落足し、`cv_en.tex`のPublicationsと件数の文（「Twelve refereed papers and two preprints」）も直す。
+- 論文を足したら、`publications.html`に加えて`index.html`のWhat's newにも1行足す（日付は`DD/M/YYYY`で、arXivに掲載された日）。`research.html`の該当する節にも1段落足し、`cv_en.tex`のSelected publicationsと件数の文（「Twelve refereed papers and three preprints」）も直す。**`cv_en.tex`の論文は10本に固定する**（2026-12-12から。新しい論文を足したら、いまの研究の軸から遠い古いものを1本外す。全リストは`publications.html`）。
 - 論文にはDOIとarXivの両方をリンクする。
 - `talks.html`のUpcomingには開催前の講演だけを置く。終わったら該当の節（English talks、Japanese talks、Seminar）へ移し、スライドがあれば`slides/`にPDFを置いて`[slides]`のリンクを足す。
 - `cv.pdf`は事実が変わったらJHLabo側の`cv_en.tex`を直してビルドし直し、PDFを差し替える（「Last updated」の月も更新）。2ページに収める。あふれたら余白（`vmargin=1.4cm`）を詰める前に項目を短くする。Softwareの節はソフトだけを1項目1行で書き、データは`publications.html`のSoftware and dataにだけ載せる。
